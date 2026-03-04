@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>POPCAT CLASSIC</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: sans-serif;
+            }
+            .container {
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center; /* 水平置中 */
+                justify-content: flex-start; /* 不要垂直置中 */
+                background-color: #bdaa90;
+            }
+            .title {
+                width: 80%;
+                margin-top: 2em;
+                max-width: 600px;
+            }
+            .cat-img {
+                width: 100%;
+                max-width: 800px;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+                flex: 1;
+                text-align: center;
+                color: white;
+                font-size: 80px;
+                -webkit-text-stroke: 3px black;
+            }
+            #op {
+                background-image: url('imgs/op.png');
+                background-position: bottom;
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+            #p {
+                background-image: url('imgs/p.png');
+                background-position: bottom;
+                background-size: contain;
+                background-repeat: no-repeat;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <img class="title" src="imgs/popcat.svg" alt="POPCAT CLASSIC">
+            <div class="cat-img" id="p" data-open="0">0</div>
+        </div>
+        <script>
+            const p = document.getElementById('p');
+            p.addEventListener('click', () => {
+                // show open image briefly then revert
+                p.style.backgroundImage = "url('imgs/op.png')";
+                setTimeout(() => {
+                    p.style.backgroundImage = "url('imgs/p.png')";
+                }, 150); // 150ms later go back
+                // increment counter
+                p.textContent = parseInt(p.textContent, 10) + 1;
+            });
+        </script>
+		</body>
+</html>
