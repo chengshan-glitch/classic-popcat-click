@@ -14,8 +14,8 @@
                 height: 100vh;
                 display: flex;
                 flex-direction: column;
-                align-items: center; /* 水平置中 */
-                justify-content: flex-start; /* 不要垂直置中 */
+                align-items: center; 
+                justify-content: flex-start; 
                 background-color: #bdaa90;
             }
             .title {
@@ -58,13 +58,12 @@
         </div>
         <script>
             const p = document.getElementById('p');
-            p.addEventListener('click', () => {
-                // show open image briefly then revert
+            p.addEventListener('mousedown', () => {
                 p.style.backgroundImage = "url('imgs/op.png')";
-                setTimeout(() => {
-                    p.style.backgroundImage = "url('imgs/p.png')";
-                }, 150); // 150ms later go back
-                // increment counter
+            });
+            p.addEventListener('mouseup', () => {
+                p.style.backgroundImage = "url('imgs/p.png')";
+                // increment counter on mouse up
                 p.textContent = parseInt(p.textContent, 10) + 1;
             });
         </script>
