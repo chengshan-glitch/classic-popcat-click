@@ -58,8 +58,12 @@
         </div>
         <script>
             const p = document.getElementById('p');
+            const popSound = new Audio('pops/pop1.mp3');
+            
             p.addEventListener('mousedown', () => {
                 p.style.backgroundImage = "url('imgs/op.png')";
+                popSound.currentTime = 0;
+                popSound.play();
             });
             p.addEventListener('mouseup', () => {
                 p.style.backgroundImage = "url('imgs/p.png')";
